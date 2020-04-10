@@ -2,7 +2,7 @@
 
 MyPass is a secure document storage utility which allows people to have their important documents scanned and notarized such that a receiver of the document can verify it's authenticity using web3 tools.  Check [here](https://github.com/cityofaustin/mypass/wiki/Verifiable-Credentials) for a detailed explanation of how it works.
 
-## Security
+## [Security](https://github.com/cityofaustin/mypass/wiki/Research)
 MyPass is secure and private by design.  No one can see your documents without your permission, not even the administrators of your app.  You can find a detailed explanation of our security here.
 
 ## [Research](https://github.com/cityofaustin/mypass/wiki/Research)
