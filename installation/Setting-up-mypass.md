@@ -1,6 +1,6 @@
 [**HOME**](Home) > [**MYPASS SETUP GUIDE**](Setting-up-Snowplow)
 
-![https:github.com/cityofaustin/mypass/github-wiki/images/setup.png]
+![https:github.com/cityofaustin/mypass.wiki/images/setup.png]
 
 Setting up Snowplow is a 5 step process:
 
@@ -13,7 +13,7 @@ Setting up Snowplow is a 5 step process:
 <a name="step1" />
 
 ## Step 1 Setup Accounts
-![https:github.com/cityofaustin/mypass/github-wiki/images/setup1.png]
+[[../images/setup1.png]]
 
 ## Step1a: Setup AWS account. 
 Any document storage solution requires a simple storage container.  Although there are several options to choose from including Google Cloud, and Microsoft Azure, we configured our app to use Amazon S3.
@@ -54,7 +54,7 @@ Instructions: (optional) setup ens
 <a name="step2" />
 
 ##Step 2. Deploy to Heroku. 
-![https:github.com/cityofaustin/mypass/github-wiki/images/setup2.png]
+![https:github.com/cityofaustin/mypass.wiki/images/setup2.png]
 
 Once the accounts are set up its time to deploy the application in the cloud.  There are many different ways to do this step, but for simplicity we set up a one click deploy to heroku button.  That way heroku does all the heavy lifting of setting up the servers, databases, and SSL.   
 
@@ -71,7 +71,7 @@ Button
 <a name="step3" />
 
 ## Step 3: Initialize MyPass.
-![https:github.com/cityofaustin/mypass/github-wiki/images/setup3.png]
+![../images/setup3.png]
 
 Copy the endpoint URL from step 2 and paste it in a browser.  This will open up the one time configuration page for MyPass. Go through the inputs and fill out the account information from the previous steps
 
@@ -89,15 +89,15 @@ Copy the endpoint URL from step 2 and paste it in a browser.  This will open up 
 <a name="step4" />
 
 ## Step 4. Configure domain name resolver
-![https:github.com/cityofaustin/mypass/github-wiki/images/setup4.png]
+![thing][https:github.com/cityofaustin/mypass.wiki/images/setup4.png]
 
-Once you have a domain name, and an endpoint, you will need to follow the next few steps to connect the two.  https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-getting-started.html  
+Once you have a domain name, and an endpoint, you will need to follow these [steps to connect the two](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-getting-started.html)  
 
 
 <a name="step5" />
 
 ## Step 5: Multipath Login
-![https:github.com/cityofaustin/mypass/github-wiki/images/setup5.png]
+[[https:github.com/cityofaustin/mypass.wiki/images/setup5.png]]
 
 This step is optional but recommended.  If you end the setup process here, you can open the app and use it as is.  To log in, a user must enter a username and password.  However, our research found that remembering passwords can be very difficult for people experiencing the trauma of homelessness.  The next several steps will setup an Oauth server that enables multiple login options in an attempt to make authentication more accessible to people who struggle with remembering passwords, while at the same time, not sacrificing security.
 
@@ -126,9 +126,5 @@ Open mypass in your browser.  For this set you will use the domain from step 4 a
 
 ## The MyPass setup is complete!
 ![https:github.com/cityofaustin/mypass/github-wiki/images/setup.png]
-![architecture][conceptual-architecture]
 
 You now have all Mypass subsystems working!
-
-[conceptual-architecture]: https://d3i6fms1cm1j0i.cloudfront.net/github-wiki/images/snowplow-architecture.png
-[webhooks-defn]: http://en.wikipedia.org/wiki/Webhook
