@@ -1,6 +1,6 @@
 [**HOME**](Home) > [**MYPASS SETUP GUIDE**](Setting-up-Snowplow)
 
-![/images/setup.png]
+![/installation/images/setup.png]
 
 Setting up Snowplow is a 5 step process:
 
@@ -13,7 +13,7 @@ Setting up Snowplow is a 5 step process:
 <a name="step1" />
 
 ## Step 1 Setup Accounts
-[[/images/setup1.png]]
+[[/installation/images/setup1.png]]
 
 ## Step1a: Setup AWS account. 
 Any document storage solution requires a simple storage container.  Although there are several options to choose from including Google Cloud, and Microsoft Azure, we configured our app to use Amazon S3.
