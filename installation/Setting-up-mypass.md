@@ -1,6 +1,6 @@
 [**HOME**](Home) > [**MYPASS SETUP GUIDE**](Setting-up-Snowplow)
 
-![/installation/images/setup.png]
+[[/installation/images/setup.png]]
 
 Setting up Snowplow is a 5 step process:
 
@@ -35,7 +35,7 @@ The application often uses email to interact with users, either for two factor a
 2. Less secure apps security / Setup API key
 
 
-<a name="step2a" />
+<a name="step1c" />
 
 ## Step 1c: (optional) Setup ether wallet
 One of the features of this app is to provide a tool for a registered notary to create and issue digitally notarized documents.  Notarization tools require a decentralized ledger to record an immutable timestamp.  For this we use the Ethereum blockchain.  If you don’t plan on using notarizations then feel free to skip this step
@@ -44,7 +44,7 @@ One of the features of this app is to provide a tool for a registered notary to 
 2. Fund wallet
 
 
-<a name="step2b" />
+<a name="step1d" />
 
 ## Step 1d: (optional) Setup ENS
 MyPass allows individuals to link their attestation of identity to any ethereum name service they choose.  If you would like to provide an ENS for people to start from, you can set one up using the following steps.  This step is optional as ENS is only one option of many for linking public keys to a name. 
@@ -53,9 +53,9 @@ Instructions: (optional) setup ens
 
 <a name="step2" />
 
-##Step 2. Deploy to Heroku. 
+## Step 2: Deploy to Heroku. 
 
-[[/images/setup2.png]]
+[[/installation/images/setup2.png]]
 
 Once the accounts are set up its time to deploy the application in the cloud.  There are many different ways to do this step, but for simplicity we set up a one click deploy to heroku button.  That way heroku does all the heavy lifting of setting up the servers, databases, and SSL.   
 
@@ -72,7 +72,7 @@ Button
 <a name="step3" />
 
 ## Step 3: Initialize MyPass.
-![[/images/setup3.png]]
+[[/installation/images/setup3.png]]
 
 Copy the endpoint URL from step 2 and paste it in a browser.  This will open up the one time configuration page for MyPass. Go through the inputs and fill out the account information from the previous steps
 
@@ -90,7 +90,7 @@ Copy the endpoint URL from step 2 and paste it in a browser.  This will open up 
 <a name="step4" />
 
 ## Step 4. Configure domain name resolver
-![thing][/images/setup4.png]
+[[/installation/images/setup4.png]]
 
 Once you have a domain name, and an endpoint, you will need to follow these [steps to connect the two](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-getting-started.html)  
 
@@ -98,12 +98,12 @@ Once you have a domain name, and an endpoint, you will need to follow these [ste
 <a name="step5" />
 
 ## Step 5: Multipath Login
-[[/images/setup5.png]]
+[[/installation/images/setup5.png]]
 
 This step is optional but recommended.  If you end the setup process here, you can open the app and use it as is.  To log in, a user must enter a username and password.  However, our research found that remembering passwords can be very difficult for people experiencing the trauma of homelessness.  The next several steps will setup an Oauth server that enables multiple login options in an attempt to make authentication more accessible to people who struggle with remembering passwords, while at the same time, not sacrificing security.
 
 <a name="step5a" />
-##Step 5a: Deploy Oauth server on heroku.  
+## Step 5a: Deploy Oauth server on heroku.  
 1. Click on “deploy oauth server in heroku.”  Just as before this will start a server, database and SSL for the oauth application.  
 [Button]
 2. Follow the on screen prompts and fill out the inputs that heroku needs and click next to get an endpoint URL for your Oauth server.
@@ -111,7 +111,7 @@ Input required: Site name
 3. Once you click ok, heroku will deploy the application and give you a custom URL.
 
 <a name="step5b" />
-##Step 5b: Initialize Oauth.
+## Step 5b: Initialize Oauth.
 Copy the endpoint URL from step 5a and paste it in a browser.  This will open up the one time configuration page for Multi Path Login. Go through the inputs and fill out the information about the main application to connect this login feature to MyPass
 
 1. Input auth secret from step 2
@@ -119,13 +119,13 @@ Copy the endpoint URL from step 5a and paste it in a browser.  This will open up
 3. Once you click Click next, the multimodal page will be setup and will mypass will automatically redirect users here when they click login
 
 <a name="step5c" />
-##Step 5c. Log into mypass admin
+## Step 5c. Log into mypass admin
 Open mypass in your browser.  For this set you will use the domain from step 4 and add ”/admin” to the URL for example: http://{domain.com}/admin  Log into the page with the admin username and password that you created in step 3. Once here there is one last piece of initialization required: Enter the endpoint URL for the Oauth server, so that the two applications can be fully linked.  This is the URL that you created in step 5a.
 
 1. Input URL for Oauth server
 2. Click DONE
 
 ## The MyPass setup is complete!
-![/images/setup.png]
+[[/installation/images/setup.png]]
 
 You now have all Mypass subsystems working!
