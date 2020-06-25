@@ -103,6 +103,7 @@ Once you have a domain name, and an endpoint, you will need to follow these [ste
 This step is optional but recommended.  If you end the setup process here, you can open the app and use it as is.  To log in, a user must enter a username and password.  However, our research found that remembering passwords can be very difficult for people experiencing the trauma of homelessness.  The next several steps will setup an Oauth server that enables multiple login options in an attempt to make authentication more accessible to people who struggle with remembering passwords, while at the same time, not sacrificing security.
 
 <a name="step5a" />
+
 ## Step 5a: Deploy Oauth server on heroku.  
 1. Click on “deploy oauth server in heroku.”  Just as before this will start a server, database and SSL for the oauth application.  
 [Button]
@@ -111,6 +112,7 @@ Input required: Site name
 3. Once you click ok, heroku will deploy the application and give you a custom URL.
 
 <a name="step5b" />
+
 ## Step 5b: Initialize Oauth.
 Copy the endpoint URL from step 5a and paste it in a browser.  This will open up the one time configuration page for Multi Path Login. Go through the inputs and fill out the information about the main application to connect this login feature to MyPass
 
@@ -119,6 +121,7 @@ Copy the endpoint URL from step 5a and paste it in a browser.  This will open up
 3. Once you click Click next, the multimodal page will be setup and will mypass will automatically redirect users here when they click login
 
 <a name="step5c" />
+
 ## Step 5c. Log into mypass admin
 Open mypass in your browser.  For this set you will use the domain from step 4 and add ”/admin” to the URL for example: http://{domain.com}/admin  Log into the page with the admin username and password that you created in step 3. Once here there is one last piece of initialization required: Enter the endpoint URL for the Oauth server, so that the two applications can be fully linked.  This is the URL that you created in step 5a.
 
