@@ -7,7 +7,7 @@ This wiki is the main source of documentation for **Administor**  If you are a d
 | About MyPass             | Research              | Setup Guide          | Technical Documentation                  |
 |----------------------------|---------------------------------|-------------------------------|---------------------------|
 | [[/images/help.png]] | [[/images/users.png]] | [[/images/tools.png]] | [[/images/database.png]] |
-| [About mypass](Snowplow-overview) | [Project & Community](Snowplow-project-and-community)       | [Setup Guide](Setting-up-Snowplow) | [Technical Documentation](Snowplow-technical-documentation)|
+| [About mypass](about) | [Research](Research)       | [Setup Guide](Setting-up-mypass) | [Technical Documentation](Overview)|
 | Introducing MyPass - why we built it and what it does | The research that steered the design choices and technical choices we made | A step-by-step guide to deploying and runnign MyPass | Detailed technical documentation from how we handle security to how we write to distributed ledgers |
 
 ## Questions or need help?
