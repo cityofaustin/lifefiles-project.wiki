@@ -1,12 +1,18 @@
-## Welcome to the MyPass wiki!
+Welcome to **MyPass** - the secure docment storage solution which enables People experiencing homelessness to store digital versions of their important documents which can be notarized and accepted in place of the physical originals.
 
-MyPass is a secure document storage utility which allows people to have their important documents scanned and notarized such that a receiver of the document can verify it's authenticity using web3 tools.  Check [here](https://github.com/cityofaustin/mypass/wiki/Verifiable-Credentials) for a detailed explanation of how it works.
+This wiki is the main source of documentation for **Administor**  If you are a developer, you will find getting started info on the main README. If this is your first time hearing about MyPass, we recommend starting with the [MyPass website][website].
 
-## [Security](https://github.com/cityofaustin/mypass/wiki/Research)
-MyPass is secure and private by design.  No one can see your documents without your permission, not even the administrators of your app.  You can find a detailed explanation of our security here.
+## Quick navigation
 
-## [Research](https://github.com/cityofaustin/mypass/wiki/Research)
-You can find our research [here](https://github.com/cityofaustin/mypass/wiki/Research).
+| About MyPass             | Research              | Setup Guide          | Technical Documentation                  |
+|----------------------------|---------------------------------|-------------------------------|---------------------------|
+| [[/images/help.png]] | [[/images/users.png]] | [[/images/tools.png]] | [[/images/database.png]] |
+| [About mypass](Snowplow-overview) | [Project & Community](Snowplow-project-and-community)       | [Setup Guide](Setting-up-Snowplow) | [Technical Documentation](Snowplow-technical-documentation)|
+| Introducing MyPass - why we built it and what it does | The research that steered the design choices and technical choices we made | A step-by-step guide to deploying and runnign MyPass | Detailed technical documentation from how we handle security to how we write to distributed ledgers |
 
-## [Hosting Instructions](https://github.com/cityofaustin/mypass/wiki/Build-Pipeline)
-There are lots of ways to build and host this app.  We put together some [instructions](https://github.com/cityofaustin/mypass/wiki/Build-Pipeline) to help you get up you and running quickly. 
+## Questions or need help?
+
+Check out our [[Talk to us]] page for different ways of getting in touch.
+
+[website]: http://mypass.com
+
