@@ -87,14 +87,14 @@ DIDs can be used to control documents: By itself, a new data format is not revol
 
 This works by allowing whoever signed the DID to have control over its content and revocation. In theory, If the DID points to a document via URL, then the one with control over the DID has the authority to control access and use of that document. In practice, this requires a larger ecosystem of participants and software drivers in order to extend the actual control to individuals. 
 
-###Verifiable credentials
+### Verifiable credentials
 Within the web3.0 list of DID data formats, there is one referred to as a Verifiable Credential (VC). This is just a piece of data that has been formatted to a specific schema and signed by a trustworthy source. The intent of Verifiable Credentials is to confer the virtue of the signer to the validity of the thing being signed. This can be applied to documents (the document is authentic), or credentials (Dr. Smith is actually a doctor).
 
 As with other DID formats, there are different methods for creating, storing, and presenting VCs. Although it does not apply to all VC transactions, one important feature is that a VC can be registered to a blockchain in order to create an immutable timestamp. 
 
 Many folks within the identity space see VC infrastructure as the future of identification. If much of our online identity is reputation based, then VCs represent a formal method for linking reputations and vouching for others to form a web of trust within which individuals are able to conduct identity transactions in a less centralized way. 
 
-###Verified digital document authenticity 
+### Verified digital document authenticity 
 We now knew that blockchain alone could not provide the security we needed to secure personal documents, but we also re-confirmed that we could secure documents using standard information security practices, and that VCs could allow users to transact with digital documents in the place of physical originals.
 
 This led to our next hypothesis: a VC can be used to validate that a digital scan of a document came from the authentic document, and therefore a receiving entity can accept it as valid. 
