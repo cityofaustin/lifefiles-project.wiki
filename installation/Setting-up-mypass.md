@@ -1,8 +1,8 @@
-[**HOME**](Home) > [**MYPASS SETUP GUIDE**](Setting-up-Snowplow)
+[**HOME**](Home) > [**MYPASS SETUP GUIDE**](Setting-up-mypass)
 
 [[/installation/images/setup.png]]
 
-Setting up Snowplow is a 5 step process:
+Setting up MyPass is a 5 step process:
 
 1. [Setup a Accounts](#step1)
 2. [Deploy on Heroku](#step2) 
@@ -116,14 +116,14 @@ Input required: Site name
 ## Step 5b: Initialize Oauth.
 Copy the endpoint URL from step 5a and paste it in a browser.  This will open up the one time configuration page for Multi Path Login. Go through the inputs and fill out the information about the main application to connect this login feature to MyPass
 
-1. Input auth secret from step 2
-2. Input endpoint URL for mypass from step 2
+1. Input auth secret from [step 2](#step2)
+2. Input endpoint URL for mypass from [step 2](#step2)
 3. Once you click Click next, the multimodal page will be setup and will mypass will automatically redirect users here when they click login
 
 <a name="step5c" />
 
 ## Step 5c. Log into mypass admin
-Open mypass in your browser.  For this set you will use the domain from step 4 and add ”/admin” to the URL for example: http://{domain.com}/admin  Log into the page with the admin username and password that you created in step 3. Once here there is one last piece of initialization required: Enter the endpoint URL for the Oauth server, so that the two applications can be fully linked.  This is the URL that you created in step 5a.
+Open mypass in your browser.  For this set you will use the domain from [step 4](#step4) and add ”/admin” to the URL for example: http://{domain.com}/admin  Log into the page with the admin username and password that you created in [step 3](#step3). Once here there is one last piece of initialization required: Enter the endpoint URL for the Oauth server, so that the two applications can be fully linked.  This is the URL that you created in [step 5a](#step5a).
 
 1. Input URL for Oauth server
 2. Click DONE
