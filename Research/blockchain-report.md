@@ -3,7 +3,7 @@
 
 
 
-#MyPass Blockchain Research
+# MyPass Blockchain Research
 March 2020
 
 The MyPass team has been investigating potential applications of blockchain technology in the following problem space: people experiencing homelessness must verify aspects of their identity through the exchange of physical documents. How might we replace those physical documents with secure digital copies, stored in an accessible web-based application, which prevented theft and damage, and made service transactions more efficient?
@@ -17,9 +17,9 @@ The report is broken into four sections which relate to the blockchain pivots we
 1. <a href="#third">Decentralized Identifiers and Verifiable Credentials</a>
 1. <a href="#fourth">Notarization</a>
 
-<a name="first" /a>
+<a name="first" />
 
-##Where we started: Using smart contracts to transact identification
+## Where we started: Using smart contracts to transact identification
 
 When we started the project, we were enthusiastic about blockchain’s potential to protect an individual's privacy, and give them ultimate control over their identity documents. We weren’t the only ones who were excited about this. There are numerous industry and technology groups who are exploring the concept of self-sovereign identity and some of the tools enabled by blockchain. 
 
@@ -50,7 +50,7 @@ Not all ID digital transactions have a legislative barrier, but they do all have
 It is our belief that ZKP are conceptually feasible for ID transactions. ZKP meets the requirements of transactions which are discussed in section 3. However, it is also accurate to say that ZKP solutions are not feasible today, and thus not appropriate for our use case. The time required for ZKP in ID transactions to become viable will depend on how long it takes for each ID system to clear the legislative, infrastructure, and policy hurdles.
 
 <a name="second" />
-##Pivot 1: Understanding the security of blockchain
+## Pivot 1: Understanding the security of blockchain
 If we couldn’t yet use tools like ZKP to transact identity through data, then we hypothesized that we could execute the transactions using digital versions of ID documents, and we would secure those documents with blockchain.
 
 This pivot was intended to help enable future data transactions while fulfilling our current use case. We were not abandoning the potential of secure data transactions using methods like ZKP. Rather, we thought that If we provide a secure way to store and share digital documents, then someone in the future could use those digital documents to verify the data stored on them, which would make secure data ID transactions more feasible once the infrastructure existed for their acceptance.
@@ -71,7 +71,7 @@ Considering the above, personal data should not be stored on a blockchain. Even 
 Data security is achieved by using encrypted data in a secured database. In such cases, auditability comes from hashing the database log and periodically anchoring that hash to an immutable ledger such as blockchain. Thus, blockchain plays a part in data security, but it alone does not make data, especially personally-identifiable information, secure. Not providing that type of detail and simply claiming that “blockchain is secure” has led to much confusion in the non-technical community about data security conferred by blockchain. We hope this explanation helps bring clarity to this topic.
 
 <a name="third" />
-##Pivot 2: Decentralized Identifiers and Verifiable Credentials
+## Pivot 2: Decentralized Identifiers and Verifiable Credentials
 A quick primer on Decentralized Identifiers and Verifiable Credentials
 To understand our next pivot, it is helpful to have some background information on Decentralized Identifiers and Verifiable Credentials.
 
@@ -118,7 +118,7 @@ VC infrastructure will work for only some ID transactions because the infrastruc
 
 <a name="fourth" />
 
-##Pivot 3: Notarizations
+## Pivot 3: Notarizations
 If the concept of a Verifiable Credential sounds familiar, that’s because it borrows much of its utility from notarizations. The recognition of this similarity led us to research digital notaries and our next discovery: e-notarizations
 
 First, we found the laws which govern electronic records in the state of Texas, specifically chapter 322 of the Business and Commerce Code: https://statutes.capitol.texas.gov/Docs/GV/htm/GV.406.htm
