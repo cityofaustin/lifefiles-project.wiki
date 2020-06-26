@@ -50,7 +50,9 @@ Not all ID digital transactions have a legislative barrier, but they do all have
 It is our belief that ZKP are conceptually feasible for ID transactions. ZKP meets the requirements of transactions which are discussed in section 3. However, it is also accurate to say that ZKP solutions are not feasible today, and thus not appropriate for our use case. The time required for ZKP in ID transactions to become viable will depend on how long it takes for each ID system to clear the legislative, infrastructure, and policy hurdles.
 
 <a name="second" />
+
 ## Pivot 1: Understanding the security of blockchain
+
 If we couldn’t yet use tools like ZKP to transact identity through data, then we hypothesized that we could execute the transactions using digital versions of ID documents, and we would secure those documents with blockchain.
 
 This pivot was intended to help enable future data transactions while fulfilling our current use case. We were not abandoning the potential of secure data transactions using methods like ZKP. Rather, we thought that If we provide a secure way to store and share digital documents, then someone in the future could use those digital documents to verify the data stored on them, which would make secure data ID transactions more feasible once the infrastructure existed for their acceptance.
@@ -71,7 +73,9 @@ Considering the above, personal data should not be stored on a blockchain. Even 
 Data security is achieved by using encrypted data in a secured database. In such cases, auditability comes from hashing the database log and periodically anchoring that hash to an immutable ledger such as blockchain. Thus, blockchain plays a part in data security, but it alone does not make data, especially personally-identifiable information, secure. Not providing that type of detail and simply claiming that “blockchain is secure” has led to much confusion in the non-technical community about data security conferred by blockchain. We hope this explanation helps bring clarity to this topic.
 
 <a name="third" />
+
 ## Pivot 2: Decentralized Identifiers and Verifiable Credentials
+
 A quick primer on Decentralized Identifiers and Verifiable Credentials
 To understand our next pivot, it is helpful to have some background information on Decentralized Identifiers and Verifiable Credentials.
 
@@ -88,6 +92,7 @@ DIDs can be used to control documents: By itself, a new data format is not revol
 This works by allowing whoever signed the DID to have control over its content and revocation. In theory, If the DID points to a document via URL, then the one with control over the DID has the authority to control access and use of that document. In practice, this requires a larger ecosystem of participants and software drivers in order to extend the actual control to individuals. 
 
 ### Verifiable credentials
+
 Within the web3.0 list of DID data formats, there is one referred to as a Verifiable Credential (VC). This is just a piece of data that has been formatted to a specific schema and signed by a trustworthy source. The intent of Verifiable Credentials is to confer the virtue of the signer to the validity of the thing being signed. This can be applied to documents (the document is authentic), or credentials (Dr. Smith is actually a doctor).
 
 As with other DID formats, there are different methods for creating, storing, and presenting VCs. Although it does not apply to all VC transactions, one important feature is that a VC can be registered to a blockchain in order to create an immutable timestamp. 
@@ -95,6 +100,7 @@ As with other DID formats, there are different methods for creating, storing, an
 Many folks within the identity space see VC infrastructure as the future of identification. If much of our online identity is reputation based, then VCs represent a formal method for linking reputations and vouching for others to form a web of trust within which individuals are able to conduct identity transactions in a less centralized way. 
 
 ### Verified digital document authenticity 
+
 We now knew that blockchain alone could not provide the security we needed to secure personal documents, but we also re-confirmed that we could secure documents using standard information security practices, and that VCs could allow users to transact with digital documents in the place of physical originals.
 
 This led to our next hypothesis: a VC can be used to validate that a digital scan of a document came from the authentic document, and therefore a receiving entity can accept it as valid. 
