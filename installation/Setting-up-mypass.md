@@ -28,7 +28,7 @@ Any document storage solution requires a simple storage container.  Although the
 
 <a name="step1b" />
 
-## Step 1b: Setup gmail account
+## Step 1b: Setup email server
 The application often uses email to interact with users, either for two factor authentication, password resets, or user alerts.  Once a top level domain is registered and established this step will not be needed, until then this step is required to ensure that emails sent out by the site don’t immediately get flagged as spam.
 
 1. Setup gmail
@@ -38,7 +38,7 @@ The application often uses email to interact with users, either for two factor a
 <a name="step1c" />
 
 ## Step 1c: (optional) Setup ether wallet
-One of the features of this app is to provide a tool for a registered notary to create and issue digitally notarized documents.  Notarization tools require a decentralized ledger to record an immutable timestamp.  For this we use the Ethereum blockchain.  If you don’t plan on using notarizations then feel free to skip this step
+One of the features of this app is to provide a tool for a registered notary to create and issue digitally notarized documents.  Notarization tools require a decentralized ledger to record an immutable timestamp.  For this we use the Ethereum blockchain.  If you don’t plan on using notarizations then feel free to skip this step.
 
 1. Setup ether wallet
 2. Fund wallet
