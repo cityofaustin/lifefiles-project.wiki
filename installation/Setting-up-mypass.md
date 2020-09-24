@@ -25,19 +25,21 @@ Any document storage solution requires a simple storage container.  Although the
 
 1. Login or signup for an AWS account.  If you don't have an account follow these steps to [set one up](https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/)  
 
-2. Once logged in you will need the following ACCESS KEY and the SECRET KEY.  Write these values down or copy them on a notepad as you will need them later:
-    AWS ACCESS KEY - Can be found [here.](https://console.aws.amazon.com/iam/home?region=us-west-2#/security_credentials)
-    AWS SECRET KEY - Can be found [here.](https://console.aws.amazon.com/iam/home?region=us-west-2#/security_credentials)
+2. Once logged in you will need the ACCESS KEY and the SECRET KEY. These can be found [here.](https://console.aws.amazon.com/iam/home?region=us-west-2#/security_credentials)
+
+Under the Access Keys tab, Click on "Create New Access Key".  Write these values down or copy them on a notepad as you will need them later
+
+[[/installation/images/awskey.png]]
 
 <a name=“bucketD” />
 
 **Create S3 Bucket for documents.**  
-Once registered in AWS you will want to create an S3 storage bucket for documents.  Here are the instructions for [creating an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/user-guide/create-bucket.html)  You will want to use normal permissions (Not Public).  You can name the bucket anything you want, we suggest having the word “document” somewhere in the name will help you manage this in the future. Remember the name bucket name you selected as you will need this in a later step.
+Once registered in AWS you will want to create an S3 storage bucket for documents.  Here are the instructions for [creating an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/user-guide/create-bucket.html)  You will want to use default options and permissions (Block All Public Access).  You can name the bucket anything you want, we suggest having the word “document” somewhere in the name will help you manage this in the future. Remember the name bucket name you selected as you will need this in a later step.
 
 <a name=“bucketP” />
 
 **Create S3 Bucket for profile.**
-Follow those same steps from above to create another s3 bucket for profile images.  Just as before, you will want to use normal permissions (Not Public).  You can name the bucket anything you want, we suggest having the word “profile” somewhere in the name will help you manage this in the future. Remember the name bucket name you selected as you will need this in a later step.
+Follow those same steps from above to create another s3 bucket for profile images.  Just as before, you will want to use default options and permissions (Block All Public Access).  You can name the bucket anything you want, we suggest having the word “profile” somewhere in the name will help you manage this in the future. Remember the name bucket name you selected as you will need this in a later step.
 
 <a name=“SMS” />
 
@@ -55,11 +57,44 @@ If you already have a domain and email, then you can skip this step, we will sho
 
 ## Step 1c: Setup MongoDB Database
 As in the steps before there are many options available for hosted MongoDB Database.  For this step we are going to include links to some of the options.  Choose any of the hosted dababase options, setup an account and come back to the instruction page:
-[MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
-[Mlab](https://docs.mlab.com/)
 
-Once you have setup an account you will want to initialize 2 databases.  One for the Oauth the other for the Application  
-You will get two Connection Strings which are formatted like the following:
+- [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
+- [Mlab](https://docs.mlab.com/)
+
+Once you have setup an account you will want to initialize 2 databases.  On atlas you can do this by the following 4 steps:
+
+**Create a Cluster**
+
+[[/installation/images/mongoCluster.png]]
+
+**Whitelist a connection IP Address**
+
+[[/installation/images/mongoIP.png]]
+
+**Create a Database User**
+
+[[/installation/images/mongoUser.png]]
+
+**Create 2 Databases**
+Under the collection tab, create 2 database. One database for oauth and the other one for application
+
+[[/installation/images/mongoDataBase.png]]
+
+<a name="mongouri" />
+
+**Get the connection String**
+ You will need to compose the strings based on the following datafields:
+ 
+ - username
+ - password
+ - URL
+ - Database Name
+ 
+There are several places to find the URL.  If you click on Connect, then Compass.  It will bring up an page like bellow. The  URL is in the place underlined in Red
+
+[[/installation/images/mongoURL.png]]
+  
+You will need two compose two Connection Strings, one for the Application, and one for the Oauth.  The strings are formatted like the following:
 
     mongodb+srv://youruser:youpassword@yoururl.mongodb.net/{OauthName}
     mongodb+srv://youruser:youpassword@yoururl.mongodb.net/{ApplicationName}
@@ -81,8 +116,7 @@ Once the accounts are set up its time to deploy the application in the cloud.  T
 
 Click this button to deploy in Heroku
 
-![Image of Heroku One Click Deploy](https://www.herokucdn.com/deploy/button.svg)
-[Deploy to Heroku](https://www.heroku.com/deploy/?template=https://github.com/cityofaustin/multimodal-login/tree/heroku)
+[![Image of Heroku One Click Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy/?template=https://github.com/cityofaustin/multimodal-login/tree/heroku)
 
 This will open up a custom deployment screen in heroku.
 
@@ -111,19 +145,30 @@ After a few minutes the initial app deployment will be complete and you will see
 
 ### 2b. Configure Variables
 In the Key:Value table enter the following Keys and Values
+
+<a name="authsecret" />
+
 1. Add key AUTH_SECRET with a complex value.  
     *Be sure to write this value down as you will need this later for the backend setup so both apps can verify authenticity.*
-2. Add key REDIRECT_URI and set the value as as the full backend url (not oauthulr) of your app + index.html 
+    
+2. Remove the Key Value pair MONGODB_URI.  You will add this back later to preserve the correct ordering of key pairs
+
+<a name="appname" />
+
+3. Add key REDIRECT_URI and set the value of the full backend url of your application.  For this step you will need to come up with an app name for your application (not Oauth) then format this name in the a URL in the format bellow:
+
+https:// {application app name} .herokuapp.com/index.html
+
     example: (https://mypass-backend-33.herokuapp.com/index.html) 
-3. Add key MONGODB_URI and set the value as the oauth db connection sting from [Step 1c]](#step1c)
+Make sure to write this app name down as you will need it in later steps.
+
+4. Add key MONGODB_URI and set the value as the oauth db connection sting from [Step 1c]](#step1c)
 
 See an example filled out below.  *NOTE the keys need to be exactly as bellow but you will need to populate the VALUE side with your own values.*
 
 [[/installation/images/herokuMM4.png]]
 
 *Important note: the keys need to be added in the order shown or the application wont deploy properly.*
-
-4. Once finished click save.
 
 Congratulations the Oauth server is setup!  Next move on to the MyPass application deployment.
 
@@ -141,14 +186,12 @@ Once the Multipath Login server is set up its time to deploy the application in 
 
 1. Click on “deploy oauth server in heroku.”  
 
-![Image of Heroku One Click Deploy](https://www.herokucdn.com/deploy/button.svg)
-[Deploy to Heroku](https://www.heroku.com/deploy/?template=https://github.com/cityofaustin/mypass/tree/heroku)
+[![Image of Heroku One Click Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy/?template=https://github.com/cityofaustin/mypass/tree/heroku)
 
 This will open up a custom deployment screen in heroku.
 
 1. Add your App Name to your choosing. 
-    *If you are using a heroku url insert the words that come after “https://” and before “.herokuapp.com”*
-    *Example: if you URL is https://mypass-backend-33.herokuapp.com/  then the App name would be “mypass-backend-33”*
+    This is the app name that you created in step 2b above [step 2b above](#appname)
 
 2. Click the “Deploy App” button
 
@@ -172,19 +215,21 @@ After a few minutes the app will have successfully deployed
 [[/installation/images/herokuAP3.png]]
 
 In the Key:Value table enter the following Keys and Values
-1. Edit the AUTH_SECRET key to be the SAME as the oauth backend AUTH_SECRET key that you wrote down earlier from the Oauth config setup.
-2. Add key ADMIN_PASSWORD and choose a **very secure master password** for the system.
+
+1. Edit the AUTH_SECRET key to be the SAME as the oauth backend AUTH_SECRET key that you wrote down earlier from the [Oauth config setup](#authsecret) 
+2. Add key ADMIN_PASSWORD and for the value, choose a **very secure master password.** This password will be used to setup and access the whole system.
 3. Add key AWS_ACCESS_KEY_ID and set the value with the Key from aws [Step 1a](#step1a)
 4. Add key AWS_SECRET_KEY and set the value with the Key from aws [Step 1a](#step1a)
 5. Add key AWS_DOCUMENTS_BUCKET_NAME as the bucket name you chose for the storage of [documents](#bucketD)
 6. Add key AWS_PROFILE_IMAGES_BUCKET_NAME as the bucket name you chose for the storage of user's [profile pics](#bucketP)
-7. Add key MONGODB_URI and set the value as the Application DB connection sting from [Step 1c](#step1c) 
-8. Add key OAUTH_URL and set the values as the full url for your oauth server that was setup in previous steps with no trailing slash 
+7. Add key MONGODB_URI and set the value as the Application DB connection sting from [Step 1c](#mongouri) 
+8. Add key OAUTH_URL and set the values as the full url for your oauth server this uses the format: https:// {Oauth app name} .herokuapp.com/index.html
+
     *Example: https://mypass-oauth-33.herokuapp.com*
 
-See an example filled out below.  *NOTE the keys need to be exactly as bellow but you will need to populate the VALUE side with your own values.*
+See an example vars table filled out below.  *NOTE the keys need to be exactly as bellow but you will need to populate the VALUE side with your own values.*
 
-[[/installation/images/herokuAP3.png]]
+[[/installation/images/herokuAP4.png]]
 
 
 <a name="step4" />
