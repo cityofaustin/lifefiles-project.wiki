@@ -76,6 +76,7 @@ Once you have setup an account you will want to initialize 2 databases.  On atla
 [[/installation/images/mongoUser.png]]
 
 **Create 2 Databases**
+
 Under the collection tab, create 2 database. One database for oauth and the other one for application
 
 [[/installation/images/mongoDataBase.png]]
@@ -83,6 +84,7 @@ Under the collection tab, create 2 database. One database for oauth and the othe
 <a name="mongouri" />
 
 **Get the connection String**
+
  You will need to compose the strings based on the following datafields:
  
  - username
@@ -99,7 +101,7 @@ You will need two compose two Connection Strings, one for the Application, and o
     mongodb+srv://youruser:youpassword@yoururl.mongodb.net/{OauthName}
     mongodb+srv://youruser:youpassword@yoururl.mongodb.net/{ApplicationName}
 
-Write down these Connection Strings down as you will need them later.
+Write down your Connection Strings down as you will need them later.
 
 
 <a name="step2" />
