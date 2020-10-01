@@ -23,7 +23,7 @@ In the next several steps we are going to set up accounts with some of the exter
 ## Step1a: Setup AWS account.
 Any document storage solution requires a simple storage container.  Although there are several options to choose from including Google Cloud, and Microsoft Azure, we configured our app to use Amazon AWS S3.
 
-1. Login or signup for an AWS account.  If you don't have an account follow these steps to [set one up](https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/)  
+1. Login or signup for an AWS account.  If you don't have an account follow these steps to [set one up](https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/)  For all parts of the application to work properly you will need to set your Region to East-1.  At the time of this writing not all features are supported in all regions
 
 2. Once logged in you will need the ACCESS KEY and the SECRET KEY. These can be found [here.](https://console.aws.amazon.com/iam/home?region=us-west-2#/security_credentials)
 
@@ -33,18 +33,23 @@ Under the Access Keys tab, Click on "Create New Access Key".  Write these values
 
 <a name=“bucketD” />
 
-**Create S3 Bucket for documents.**  
+**Create private S3 Buckets for documents and profile**  
 Once registered in AWS you will want to create an S3 storage bucket for documents.  Here are the instructions for [creating an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/user-guide/create-bucket.html)  You will want to use default options and permissions (Block All Public Access).  You can name the bucket anything you want, we suggest having the word “document” somewhere in the name will help you manage this in the future. Remember the name bucket name you selected as you will need this in a later step.
 
 <a name=“bucketP” />
 
-**Create S3 Bucket for profile.**
-Follow those same steps from above to create another s3 bucket for profile images.  Just as before, you will want to use default options and permissions (Block All Public Access).  You can name the bucket anything you want, we suggest having the word “profile” somewhere in the name will help you manage this in the future. Remember the name bucket name you selected as you will need this in a later step.
+**Create a public S3 Bucket for notarization records.**
+Follow those same steps from above to create another s3 bucket for profile images.  You can name the bucket anything you want, we suggest having the word “notarization” somewhere in the name will help you manage this in the future. Remember the name bucket name you selected as you will need this in a later step.
+
+Just as before, you will want to use default options but this time unselct (Block All Public Access).  The data in this bucket will be publicly readable, so you will have to confirm this in the next screen.
 
 <a name=“SMS” />
 
 **SMS service setup.**
-In order to support two factor authentication, there are time that the application will need to send out an SMS message to a users phone number.  There are several options for these services including twilio and others, but this guide we are going to show you how to set this up on AWS.  Follow these instructions [setup SNS service](https://docs.aws.amazon.com/sns/latest/dg/sns-setting-up.html)
+In order to support two factor authentication, there are time that the application will need to send out an SMS message to a users phone number.  There are several options for these services including twilio and others, but this guide we are going to show you how to set this up on AWS.  First go to this page [setup SNS service](https://console.aws.amazon.com/sns) and click on the button that says: "Get Started". Thats it, the service is now enabled and the app will access it through the Access Key from before.
+
+*Important to note that this service needs to be setup in region East-1 to work properly*
+
 
 
 <a name="step1b" />
@@ -56,10 +61,9 @@ If you already have a domain and email, then you can skip this step, we will sho
 <a name="step1c" />
 
 ## Step 1c: Setup MongoDB Database
-As in the steps before there are many options available for hosted MongoDB Database.  For this step we are going to include links to some of the options.  Choose any of the hosted dababase options, setup an account and come back to the instruction page:
+As in the steps before there are many options available for hosted MongoDB Database.  For this step we are going to use Atlas, however any hosted MongoDB service will work:  
 
 - [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
-- [Mlab](https://docs.mlab.com/)
 
 Once you have setup an account you will want to initialize 2 databases.  On atlas you can do this by the following 4 steps:
 
@@ -68,42 +72,22 @@ Once you have setup an account you will want to initialize 2 databases.  On atla
 [[/installation/images/mongoCluster.png]]
 
 **Whitelist a connection IP Address**
-
+Once a cluser is created, to to the Network Access Tab under security to add an IP address to the whitelist.  For this step you will want to chose open access, we will be changing this later, once the application is setup. 
 [[/installation/images/mongoIP.png]]
 
 **Create a Database User**
-
+Create a user, and a password.  Be sure to write down this password as you will need it later.
 [[/installation/images/mongoUser.png]]
 
-**Create 2 Databases**
+**Add a connection**
+Sellect connect, and chose "connect your application"
 
-Under the collection tab, create 2 database. One database for oauth and the other one for application
-
-[[/installation/images/mongoDataBase.png]]
-
-<a name="mongouri" />
-
-**Get the connection String**
-
- You will need to compose the strings based on the following datafields:
- 
- - username
- - password
- - URL
- - Database Name
- 
-There are several places to find the URL.  If you click on Connect, then Compass.  It will bring up an page like bellow. The  URL is in the place underlined in Red
+Copy the connection sring and store it somewhere you will need to edit this with you password and database name in later steps
 
 [[/installation/images/mongoURL.png]]
-  
-You will need two compose two Connection Strings, one for the Application, and one for the Oauth.  The strings are formatted like the following:
 
-    mongodb+srv://youruser:youpassword@yoururl.mongodb.net/{OauthName}
-    mongodb+srv://youruser:youpassword@yoururl.mongodb.net/{ApplicationName}
-
-Write down your Connection Strings down as you will need them later.
-
-
+  mongodb+srv://youruser:youpassword@yoururl.mongodb.net/{OauthName}
+   
 <a name="step2" />
 
 ## Step 2: Multipath Login Installation
@@ -118,7 +102,7 @@ Once the accounts are set up its time to deploy the application in the cloud.  T
 
 Click this button to deploy in Heroku
 
-[![Image of Heroku One Click Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy/?template=https://github.com/cityofaustin/multimodal-login/tree/heroku)
+[![Image of Heroku One Click Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy/?template=https://github.com/cityofaustin/Trauma-Accessible-Login/tree/main)
 
 This will open up a custom deployment screen in heroku.
 
@@ -150,23 +134,26 @@ In the Key:Value table enter the following Keys and Values
 
 <a name="authsecret" />
 
-1. Add key AUTH_SECRET with a complex value.  
-    *Be sure to write this value down as you will need this later for the backend setup so both apps can verify authenticity.*
-    
-2. Remove the Key Value pair MONGODB_URI.  You will add this back later to preserve the correct ordering of key pairs
+1. Copy the AUTH_SECRET you will need this later for the backend setup so both apps can verify authenticity.
 
 <a name="appname" />
 
-3. Add key REDIRECT_URI and set the value of the full backend url of your application.  For this step you will need to come up with an app name for your application (not Oauth) then format this name in the a URL in the format bellow:
+2. Add key REDIRECT_URI and set the value of the full backend url of your application.  For this step you will need to come up with an app name for your application (not Oauth) then format this name in the a URL in the format bellow:
 
 https:// {application app name} .herokuapp.com/index.html
 
     example: (https://mypass-backend-33.herokuapp.com/index.html) 
-Make sure to write this app name down as you will need it in later steps.
+Make sure to write this **app name** down as you will need it in later steps.
 
-4. Add key MONGODB_URI and set the value as the oauth db connection sting from [Step 1c]](#step1c)
+3. Add key MONGODB_URI for the value you will need to edit the string from before to create a connection for this database.  To create this string you will need the following information:
 
-See an example filled out below.  *NOTE the keys need to be exactly as bellow but you will need to populate the VALUE side with your own values.*
+- The database **username**
+- The user **password**
+- The database name or **dbname**: for this you can chose any name you want.
+
+Fill in the information from above into the string db connection sting from [Step 1c]](#step1c) 
+
+When filled out, the table will look like the example below.  *NOTE the keys need to be exactly as bellow but you will need to populate the VALUE side with your own values.*
 
 [[/installation/images/herokuMM4.png]]
 
@@ -188,7 +175,7 @@ Once the Multipath Login server is set up its time to deploy the application in 
 
 1. Click on “deploy oauth server in heroku.”  
 
-[![Image of Heroku One Click Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy/?template=https://github.com/cityofaustin/mypass/tree/heroku)
+[![Image of Heroku One Click Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy/?template=https://github.com/cityofaustin/mypass/tree/main)
 
 This will open up a custom deployment screen in heroku.
 
@@ -204,7 +191,7 @@ After a few minutes the app will have successfully deployed
 
 1. Click the Manage App button to start configuring the app 
 
-[[/installation/images/herokuAP1.png]]
+[[/installation/images/herokuAP2.png]]
 
 
 <a name="step3b" />
@@ -219,15 +206,23 @@ After a few minutes the app will have successfully deployed
 In the Key:Value table enter the following Keys and Values
 
 1. Edit the AUTH_SECRET key to be the SAME as the oauth backend AUTH_SECRET key that you wrote down earlier from the [Oauth config setup](#authsecret) 
-2. Add key ADMIN_PASSWORD and for the value, choose a **very secure master password.** This password will be used to setup and access the whole system.
-3. Add key AWS_ACCESS_KEY_ID and set the value with the Key from aws [Step 1a](#step1a)
-4. Add key AWS_SECRET_KEY and set the value with the Key from aws [Step 1a](#step1a)
-5. Add key AWS_DOCUMENTS_BUCKET_NAME as the bucket name you chose for the storage of [documents](#bucketD)
-6. Add key AWS_PROFILE_IMAGES_BUCKET_NAME as the bucket name you chose for the storage of user's [profile pics](#bucketP)
-7. Add key MONGODB_URI and set the value as the Application DB connection sting from [Step 1c](#mongouri) 
-8. Add key OAUTH_URL and set the values as the full url for your oauth server this uses the format: https:// {Oauth app name} .herokuapp.com/index.html
+2. Add key ADMIN_EMAIL and for the value, choose the email of the primary adminstrator for the app
+3. Add key ADMIN_PASSWORD and for the value, choose a **very secure master password.** This password will be used to setup and access the whole system.
+4. Add key AWS_ACCESS_KEY_ID and set the value with the Key from aws [Step 1a](#step1a)
+5. Add key AWS_SECRET_KEY and set the value with the Key from aws [Step 1a](#step1a)
+6. Add key AWS_DOCUMENTS_BUCKET_NAME and set the value to the bucket name you chose for the storage of [documents](#bucketD)
+7. Add key AWS_PROFILE_IMAGES_BUCKET_NAME and set the value the bucket name you chose for the storage of user's profile
+8. Add Key AWS_NOTARIZED_VPJWT_BUCKET_NAME and set the value to the bucket name for [notarizations](#bucketP)
+9. Add key MONGODB_URI and set the value as the Application DB connection sting from [Step 1c](#mongouri) 
+10. Add key OAUTH_URL and set the values as the full url for your oauth server this uses the format: https:// {Oauth app name} .herokuapp.com
+11. Add key MYPASS_GMAIL_PASSWORD and set the value to the key that you setup in Step 1d
 
-    *Example: https://mypass-oauth-33.herokuapp.com*
+##### Optional Key value pairs
+These next set of variables are required if your app plans to support decentralized notarizations.  To do this the app must write the record of any notarization to a blockchain in order to create an imutable timestamp. If you don't plan to support this feature then feel free to skip the next 3 key value pairs
+
+12. Add key INFURA_URI and set value to you infura API which can be created at https://infura.io/
+13. Add key ETHER_GAS_STATION_API and set value to: https://ethgasstation.info/api/ethgasAPI.json
+14. Add key ETH_FUNDING_PRIVATE_KEY for this value you will need to create any etherium wallet and input the private key here.  **Important: make sure this key is secured or else someone can empty this account of all funding.**  
 
 See an example vars table filled out below.  *NOTE the keys need to be exactly as bellow but you will need to populate the VALUE side with your own values.*
 
@@ -249,8 +244,12 @@ For MyPass you will need to use the Application endpoint, not the Oauth.  The My
 You now have all Mypass subsystems working!
 You can access the application through the following URL paths:
 * Document Owner interface: {yourURL}/index.html
-* Document Helper interface: {yourURL}/index.html#/helper-login
-* Admin interface: {yourURL}/index.html#/admin-login
+* Document Helper interface: {yourURL}/index.html/#helper-login
+* Admin interface: {yourURL}/index.html/#admin-login
+
+heads up: the app might take a few minutes to start up the first time, that is normal, its just Heroku applying all of the internal variables that were just setup
+
+The next steps are to open up the Admin page and start setting up the application.  You can find a guide this which eplains the admin setup [here](adminsetup)
 
 
 
