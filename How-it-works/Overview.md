@@ -1,3 +1,3 @@
 ## How does mypass work?
 
-![OverviewImg.png]
+[[OverviewImg.png]]
