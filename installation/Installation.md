@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**MYPASS SETUP GUIDE**](Setting-up-mypass)
+[**HOME**](Home) > [**Installation**](Installation)
 
 [[/installation/images/setup.png]]
 
@@ -249,7 +249,7 @@ You can access the application through the following URL paths:
 
 heads up: the app might take a few minutes to start up the first time, that is normal, its just Heroku applying all of the internal variables that were just setup
 
-The next steps are to open up the Admin page and start setting up the application.  You can find a guide this which eplains the admin setup [here](adminsetup)
+The next steps are to open up the Admin page and start setting up the application.  You can find a guide this which eplains the admin setup [here](Admin-Setup)
 
 
 
