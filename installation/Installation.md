@@ -16,7 +16,7 @@ This setup guide integrates the Multipath Login Server with the MyPass applicati
 ## Step 1 Setup Accounts
 [[/installation/images/setup1.png]]
 
-In the next several steps we are going to set up accounts with some of the external services required to make MyPass work.  Things like hosted databases, simple storage, email providers, domain registration, and SMS services.  In the development and launch of MyPass we chose providers such as Amazon, Atlas, and Heroku for many of these services.  It is important to note that The City of Austin does not officially endorse any of these service providers, and we attempted to make the application as modular as possible such that any other provider can be used per the choice of the administrator. 
+In the next several steps we are going to set up accounts with some of the external services required to make MyPass work.  Things like hosted databases, simple storage, email providers, domain registration, and SMS services.  In the development and launch of MyPass, we chose providers such as Amazon, Atlas, and Heroku for many of these services.  It is important to note that The City of Austin does not officially endorse any of these service providers, and we attempted to make the application as modular as possible such that any other provider can be used per the choice of the administrator. 
 
 <a name="step1a" />
 
@@ -46,7 +46,7 @@ Just as before, you will want to use default options but this time unselect (Blo
 <a name=“SMS” />
 
 **SMS service setup.**
-In order to support two-factor authentication, there is time that the application will need to send out an SMS message to a user's phone number.  There are several options for these services including Twilio and others, but in this guide we are going to show you how to set this up on AWS.  First, go to this page [setup SNS service](https://console.aws.amazon.com/sns) and click on the button that says: "Get Started". That's it! The service is now enabled and the app will access it through the Access Key from before.
+To support two-factor authentication, there is time that the application will need to send out an SMS message to a user's phone number.  There are several options for these services including Twilio and others, but in this guide, we are going to show you how to set this up on AWS.  First, go to this page [setup SNS service](https://console.aws.amazon.com/sns) and click on the button that says: "Get Started". That's it! The service is now enabled and the app will access it through the Access Key from before.
 
 *Important to note that this service needs to be set up in region East-1 to work properly*
 
@@ -72,7 +72,7 @@ Once you have set up an account you will want to initialize 2 databases.  On atl
 [[/installation/images/mongoCluster.png]]
 
 **Whitelist a connection IP Address**
-Once a cluster is created, to to the Network Access Tab under security to add an IP address to the whitelist.  For this step you will want to chose open access, we will be changing this later, once the application is setup. 
+Once a cluster is created, to to the Network Access Tab under security to add an IP address to the whitelist.  For this step you will want to choose open access, we will be changing this later, once the application is setup. 
 [[/installation/images/mongoIP.png]]
 
 **Create a Database User**
@@ -80,8 +80,7 @@ Create a user and a password.  Be sure to write down this password as you will n
 [[/installation/images/mongoUser.png]]
 
 **Add a connection**
-Select connect, and chose "connect your application"
-
+[Select connect, and choose "Connect your Application"]( https://user-images.githubusercontent.com/72824122/99006955-4491a700-2511-11eb-9fd9-cf49b9ba2166.png)
 Copy the connection string and store it somewhere you will need to edit this with your password and database name in later steps
 
 [[/installation/images/mongoURL.png]]
@@ -115,7 +114,7 @@ This will open up a custom deployment screen in Heroku.
 [[/installation/images/herokuMM1.png]]
 
 
-After a few minutes the initial app deployment will be complete and you will see the deploy app screen.
+After a few minutes, the initial app deployment will be complete and you will see the deploy app screen.
 
 1. Click on the “Manage App” button
 
@@ -139,7 +138,7 @@ In the Key:Value table enter the following Keys and Values
 
 <a name="appname" />
 
-2. Add key REDIRECT_URI and set the value of the full backend URL of your application.  For this step you will need to come up with an app name for your application (not Oauth) then format this name in the a URL in the format bellow:
+2. Add key REDIRECT_URI and set the value of the full backend URL of your application.  For this step you will need to come up with an app name for your application (not Oauth) then format this name in the URL with the format below:
 
 https:// {application app name} .herokuapp.com/index.html
 
@@ -150,15 +149,15 @@ Make sure to write this **app name** down as you will need it in later steps.
 
 - The database **username**
 - The user **password**
-- The database name or **dbname**: for this you can chose any name you want.
+- The database name or **dbname**: for this, you can choose any name you want.
 
-Fill in the information from above into the string DB connection sting from [Step 1c]](#step1c) 
+Fill in the information from above into the string DB connection string from [Step 1c]](#step1c) 
 
 When filled out, the table will look like the example below.  *NOTE the keys need to be exactly as bellow but you will need to populate the VALUE side with your own values.*
 
 [[/installation/images/herokuMM4.png]]
 
-*Important note: the keys need to be added in the order shown or the application wont deploy properly.*
+*Important note: the keys need to be added in the order shown or the application won't deploy properly.*
 
 Congratulations the Oauth server is setup!  Next move on to the MyPass application deployment.
 
@@ -168,7 +167,7 @@ Congratulations the Oauth server is setup!  Next move on to the MyPass applicati
 
 [[/installation/images/setup3.png]]
 
-Once the Multipath Login server is set up its time to deploy the application in the cloud.  
+Once the Multipath Login server is set up it's time to deploy the application in the cloud.  
 
 <a name="step3a" />
 
@@ -188,7 +187,7 @@ This will open up a custom deployment screen in Heroku.
 [[/installation/images/herokuAP1.png]]
 
 
-After a few minutes the app will have successfully deployed
+After a few minutes, the app will have successfully deployed
 
 1. Click the Manage App button to start configuring the app 
 
@@ -206,24 +205,24 @@ After a few minutes the app will have successfully deployed
 
 In the Key:Value table enter the following Keys and Values
 
-1. Edit the AUTH_SECRET key to be the SAME as the oauth backend AUTH_SECRET key that you wrote down earlier from the [Oauth config setup](#authsecret) 
-2. Add key ADMIN_EMAIL and for the value, choose the email of the primary adminstrator for the app
-3. Add key ADMIN_PASSWORD and for the value, choose a **very secure master password.** This password will be used to setup and access the whole system.
+1. Edit the AUTH_SECRET key to be the SAME as the O-Auth backend AUTH_SECRET key that you wrote down earlier from the [Oauth config setup](#authsecret) 
+2. Add key ADMIN_EMAIL and for the value, choose the email of the primary administrator for the app
+3. Add key ADMIN_PASSWORD and for the value, choose a **very secure master password.** This password will be used to set up and access the whole system.
 4. Add key AWS_ACCESS_KEY_ID and set the value with the Key from AWS [Step 1a](#step1a)
 5. Add key AWS_SECRET_KEY and set the value with the Key from AWS [Step 1a](#step1a)
 6. Add key AWS_DOCUMENTS_BUCKET_NAME and set the value to the bucket name you chose for the storage of [documents](#bucketD)
 7. Add key AWS_PROFILE_IMAGES_BUCKET_NAME and set the value of the bucket name you chose for the storage of the user's profile
 8. Add Key AWS_NOTARIZED_VPJWT_BUCKET_NAME and set the value to the bucket name for [notarizations](#bucketP)
-9. Add key MONGODB_URI and set the value as the Application DB connection sting from [Step 1c](#mongouri) 
+9. Add key MONGODB_URI and set the value as the Application DB connection string from [Step 1c](#mongouri) 
 10. Add key OAUTH_URL and set the values as the full URL for your O-Auth server this uses the format: https:// {Oauth app name} .herokuapp.com
-11. Add key MYPASS_GMAIL_PASSWORD and set the value to the key that you setup in Step 1d
+11. Add key MYPASS_GMAIL_PASSWORD and set the value to the key that you set up in Step 1d
 
 ##### Optional Key value pairs
 These next set of variables are required if your app plans to support decentralized notarizations.  To do this the app must write the record of any notarization to a blockchain in order to create an immutable timestamp. If you don't plan to support this feature then feel free to skip the next 3 key-value pairs
 
-12. Add key INFURA_URI and set value to your Infura API which can be created at https://infura.io/
-13. Add key ETHER_GAS_STATION_API and set value to: https://ethgasstation.info/api/ethgasAPI.json
-14. Add key ETH_FUNDING_PRIVATE_KEY for this value you will need to create any etherium wallet and input the private key here.  **Important: make sure this key is secured or else someone can empty this account of all funding.**  
+12. Add key INFURA_URI and set the value to your Infura API which can be created at https://infura.io/
+13. Add key ETHER_GAS_STATION_API and set the value to https://ethgasstation.info/api/ethgasAPI.json
+14. Add key ETH_FUNDING_PRIVATE_KEY for this value you will need to create any Etherium wallet and input the private key here.  **Important: make sure this key is secured or else someone can empty this account of all funding.**  
 
 See an example vars table filled out below.  *NOTE the keys need to be exactly as bellow but you will need to populate the VALUE side with your own values.*
 
