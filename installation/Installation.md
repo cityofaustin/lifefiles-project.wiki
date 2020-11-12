@@ -99,8 +99,9 @@ This step is optional but recommended.  If you skip this step you will still be 
 Once the accounts are set up it's time to deploy the application in the cloud.  There are many different cloud options for this step, but for simplicity, we set up a one-click deploy to Heroku button.  That way Heroku does all the heavy lifting of setting up the servers, databases, and SSL.   
 
 ### 2a. Deploy on Heroku
+Start by [creating an account](https://signup.heroku.com/) if you don't have one already. 
 
-Click this button to deploy in Heroku
+Once logged in, click this button to deploy in Heroku
 
 [![Image of Heroku One-Click Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy/?template=https://github.com/cityofaustin/Trauma-Accessible-Login/tree/main)
 
